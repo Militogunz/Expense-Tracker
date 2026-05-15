@@ -38,6 +38,28 @@
             color: var(--text-muted);
             font-size: 1.1rem;
         }
+        .guide-step {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+        .step-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .step-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .step-text p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .mb-2 { margin-bottom: 2rem; }
+        .mt-2 { margin-top: 2rem; }
+        .text-center { text-align: center; }
     </style>
 </head>
 <body>
@@ -49,43 +71,81 @@
             <p>Master your personal finances with these simple steps.</p>
         </div>
 
-        <div class="glass-panel">
+        <div class="glass-panel mb-2">
+            <div class="panel-header">
+                <h3 style="margin:0;">Core Features</h3>
+            </div>
             <div class="guide-step">
-                <div class="step-icon"><i class="ri-user-settings-line"></i></div>
+                <div class="step-icon"><i class="ri-user-smile-line"></i></div>
                 <div class="step-text">
-                    <h4>1. Account Settings & Balance</h4>
-                    <p>Go to <strong>Settings</strong> to update your Username, Password, Currency, and your Initial Balance (the total amount of money you are starting with). Your remaining balance will automatically calculate as you log expenses.</p>
+                    <h4>1. Personalized Dashboard</h4>
+                    <p>Your dashboard now greets you by name with a premium gradient highlight. It's designed to make your financial tracking feel personal and state-of-the-art.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-calendar-check-line"></i></div>
+                <div class="step-text">
+                    <h4>2. Flexible Pay Cycles</h4>
+                    <p>Choose from <strong>Daily</strong>, Weekly, or Monthly cycles. The new Daily option is perfect for tracking high-frequency expenses and resetting your balance every 24 hours.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-smartphone-line"></i></div>
+                <div class="step-text">
+                    <h4>3. Mobile-First Navigation</h4>
+                    <p>On mobile devices, a sleek <strong>Bottom Navigation Bar</strong> appears, giving you quick access to the Dashboard, Calendar, Analytics, and Budget tools with one tap.</p>
                 </div>
             </div>
             <div class="guide-step">
                 <div class="step-icon"><i class="ri-add-circle-line"></i></div>
                 <div class="step-text">
-                    <h4>2. Adding Expenses</h4>
-                    <p>Fill out the description, amount, date, and category in the "Add New Expense" form on the dashboard, then click the blue Add Expense button. The amount will be deducted from your Initial Balance.</p>
-                </div>
-            </div>
-            <div class="guide-step">
-                <div class="step-icon"><i class="ri-filter-3-line"></i></div>
-                <div class="step-text">
-                    <h4>3. Filtering</h4>
-                    <p>Click any category pill (e.g. "Food" or "Transport") above your recent expenses to view only the transactions matching that category.</p>
-                </div>
-            </div>
-            <div class="guide-step">
-                <div class="step-icon"><i class="ri-bar-chart-grouped-line"></i></div>
-                <div class="step-text">
-                    <h4>4. Viewing Insights</h4>
-                    <p>Your total spending across categories is automatically updated and visualized in the Dashboard Bar Chart for quick analysis.</p>
-                </div>
-            </div>
-            <div class="guide-step">
-                <div class="step-icon"><i class="ri-delete-bin-line"></i></div>
-                <div class="step-text">
-                    <h4>5. Removing Entries</h4>
-                    <p>Hover over any expense in the list and click the red trash icon that appears to permanently delete it. Your remaining balance will recalculate.</p>
+                    <h4>4. Adding Expenses</h4>
+                    <p>Log your spending via the "Add New Expense" form. Your total spent and remaining balance update instantly across all views.</p>
                 </div>
             </div>
         </div>
+
+        <!-- Premium Section -->
+        <div class="glass-panel" style="border-color: #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(31, 41, 55, 0.6) 100%);">
+            <div class="panel-header">
+                <h3 style="color: #f59e0b;"><i class="ri-vip-crown-fill"></i> Nexus Premium</h3>
+                <p class="text-muted" style="font-size: 0.9rem;">Unlock the full power of your financial intelligence.</p>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon" style="color: #f59e0b;"><i class="ri-robot-2-line"></i></div>
+                <div class="step-text">
+                    <h4>Smart Analytics</h4>
+                    <p>Get AI-powered spending predictions, detailed category breakdowns, and monthly comparisons to stay ahead of your habits.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon" style="color: #f59e0b;"><i class="ri-safe-2-line"></i></div>
+                <div class="step-text">
+                    <h4>Savings Vault</h4>
+                    <p>Set specific savings goals (like a new phone or vacation) and track your progress with automated monthly contributions.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon" style="color: #f59e0b;"><i class="ri-refresh-line"></i></div>
+                <div class="step-text">
+                    <h4>Subscription Tracker</h4>
+                    <p>Keep tabs on all your active subscriptions in one place, so you never miss a renewal or pay for what you don't use.</p>
+                </div>
+            </div>
+            <div class="text-center mt-2">
+                <a href="premium.html" class="primary-btn" style="width: auto; display: inline-flex; background: var(--gradient-3);">View Premium Plans</a>
+            </div>
+        </div>
     </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i></a>
+        <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i></a>
+        <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i></a>
+        <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i></a>
+        <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i></a>
+    </nav>
+
 </body>
 </html>
