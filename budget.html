@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Intelligence - Nexus Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .budget-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .progress-container {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            height: 12px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-bar {
+            background: var(--gradient-1);
+            height: 100%;
+            border-radius: 20px;
+        }
+        .sub-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(17, 24, 39, 0.4);
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+        }
+        .sub-icon {
+            width: 40px; height: 40px;
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h1>Nexus</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i> <span>Dashboard</span></a>
+                <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i> <span>Calendar</span></a>
+                <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i> <span>Smart Analytics</span></a>
+                <a href="budget.html" class="nav-item active"><i class="ri-pie-chart-2-line"></i> <span>Budget Intelligence</span></a>
+                <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i> <span>Settings</span></a>
+                <a href="guide.html" class="nav-item"><i class="ri-book-read-line"></i> <span>User Guide</span></a>
+                <a href="premium.html" class="nav-item text-premium mt-auto"><i class="ri-vip-crown-fill"></i> <span>Upgrade Premium</span></a>
+                <a href="#" class="nav-item text-danger" id="logout-btn"><i class="ri-logout-box-r-line"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" style="position: relative;">
+            
+            <!-- Locked Overlay for non-premium -->
+            <div id="locked-overlay" class="locked-overlay" style="display: none;">
+                <i class="ri-lock-2-line"></i>
+                <h3>Premium Feature</h3>
+                <p class="text-muted mb-2">Upgrade to unlock savings goals, subscriptions, and custom categories.</p>
+                <a href="premium.html" class="primary-btn" style="text-decoration: none; display: inline-flex; width: auto; padding: 10px 24px;">View Plans</a>
+            </div>
+
+            <header class="top-header">
+                <div class="greeting">
+                    <h2>Budget Intelligence 🎯</h2>
+                    <p>Track goals, manage subscriptions, and set custom categories.</p>
+                </div>
+            </header>
+
+            <div class="budget-grid">
+                <!-- Category Limits -->
+                <section class="glass-panel" style="grid-column: 1 / -1;">
+                    <div class="panel-header" style="display: flex; justify-content: space-between;">
+                        <h3>Category Limits</h3>
+                        <button class="text-btn" id="open-limit-modal"><i class="ri-add-line"></i> Set Limit</button>
+                    </div>
+                    <div id="category-limits-list">
+                        <!-- Limits injected here -->
+                    </div>
+                </section>
+
+                <!-- Savings Goals -->
+                <section class="glass-panel">
+                    <div class="panel-header" style="display: flex; justify-content: space-between;">
+                        <h3>Savings Vault</h3>
+                        <button class="text-btn" id="open-goal-modal"><i class="ri-add-line"></i> Add Goal</button>
+                    </div>
+                    
+                    <div id="goals-list">
+                        <!-- Goals injected here -->
+                    </div>
+                </section>
+
+                <!-- Subscriptions -->
+                <section class="glass-panel">
+                    <div class="panel-header" style="display: flex; justify-content: space-between;">
+                        <h3>Active Subscriptions</h3>
+                        <button class="text-btn" onclick="alert('Feature requires further configuration')"><i class="ri-add-line"></i> Add Sub</button>
+                    </div>
+                    <div id="subscriptions-list">
+                        <div class="sub-item">
+                            <div style="display:flex; gap:15px; align-items:center;">
+                                <div class="sub-icon"><i class="ri-netflix-fill"></i></div>
+                                <div>
+                                    <h4 style="font-size:1rem; font-weight:500;">Netflix</h4>
+                                    <p class="text-muted" style="font-size:0.8rem;">Renews on 15th</p>
+                                </div>
+                            </div>
+                            <div style="font-weight:600;">$15.99/mo</div>
+                        </div>
+                        <div class="sub-item">
+                            <div style="display:flex; gap:15px; align-items:center;">
+                                <div class="sub-icon" style="background:rgba(59,130,246,0.1); color:#3b82f6;"><i class="ri-spotify-fill"></i></div>
+                                <div>
+                                    <h4 style="font-size:1rem; font-weight:500;">Spotify</h4>
+                                    <p class="text-muted" style="font-size:0.8rem;">Renews on 2nd</p>
+                                </div>
+                            </div>
+                            <div style="font-weight:600;">$9.99/mo</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <section class="glass-panel">
+                <div class="panel-header">
+                    <h3>Custom Categories</h3>
+                    <p class="text-muted" style="font-size: 0.9rem;">Manage your own custom expense categories.</p>
+                </div>
+                <div style="display:flex; gap:10px; margin-bottom: 1rem;">
+                    <input type="text" id="new-category-name" placeholder="New Category Name" style="width:200px;">
+                    <button class="primary-btn" id="add-custom-cat" style="width:auto; margin-top:0;">Add Category</button>
+                </div>
+                <div id="custom-cat-list" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <!-- Tags -->
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="limit-modal" class="locked-overlay" style="display: none; z-index: 100;">
+        <div class="auth-card glass-panel" style="max-width: 400px; width: 100%;">
+            <div class="panel-header flex justify-between items-center mb-2">
+                <h3 style="margin:0;">Set Category Limit</h3>
+                <button type="button" id="close-limit-modal" class="text-btn text-danger" style="background:none; border:none; cursor:pointer;"><i class="ri-close-line" style="font-size:1.5rem;"></i></button>
+            </div>
+            <form id="limit-form">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="limit-category" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Limit</label>
+                    <input type="number" id="limit-amount" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <button type="submit" class="primary-btn">Save Limit</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="goal-modal" class="locked-overlay" style="display: none; z-index: 100;">
+        <div class="auth-card glass-panel" style="max-width: 400px; width: 100%;">
+            <div class="panel-header flex justify-between items-center mb-2">
+                <h3 style="margin:0;">Create Savings Goal</h3>
+                <button type="button" id="close-goal-modal" class="text-btn text-danger" style="background:none; border:none; cursor:pointer;"><i class="ri-close-line" style="font-size:1.5rem;"></i></button>
+            </div>
+            <form id="goal-form">
+                <div class="form-group">
+                    <label>Goal Name</label>
+                    <input type="text" id="goal-name" placeholder="e.g. New Phone" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Target Amount</label>
+                    <input type="number" id="goal-target" placeholder="0.00" step="0.01" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Contribution</label>
+                    <input type="number" id="goal-monthly" placeholder="0.00" step="0.01" min="1" required>
+                </div>
+                <button type="submit" class="primary-btn">Create Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i></a>
+        <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i></a>
+        <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i></a>
+        <a href="budget.html" class="nav-item active"><i class="ri-pie-chart-2-line"></i></a>
+        <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i></a>
+    </nav>
+
+    <script src="budget.js"></script>
+</body>
+</html>

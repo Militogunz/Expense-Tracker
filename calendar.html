@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Calendar - Nexus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding-bottom: 10px;
+        }
+        .calendar-cell {
+            background: rgba(17, 24, 39, 0.4);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-md);
+            min-height: 100px;
+            padding: 10px;
+            position: relative;
+        }
+        .calendar-cell.today {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        .calendar-cell.pay-date {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        .date-number {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .day-total {
+            font-size: 0.8rem;
+            color: #ef4444;
+            font-weight: 500;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .pay-badge {
+            font-size: 0.7rem;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h1>Nexus</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i> <span>Dashboard</span></a>
+                <a href="calendar.html" class="nav-item active"><i class="ri-calendar-line"></i> <span>Calendar</span></a>
+                <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i> <span>Smart Analytics</span></a>
+                <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i> <span>Budget Intelligence</span></a>
+                <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i> <span>Settings</span></a>
+                <a href="guide.html" class="nav-item"><i class="ri-book-read-line"></i> <span>User Guide</span></a>
+                <a href="premium.html" class="nav-item text-premium mt-auto"><i class="ri-vip-crown-fill"></i> <span>Upgrade Premium</span></a>
+                <a href="#" class="nav-item text-danger" id="logout-btn"><i class="ri-logout-box-r-line"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="greeting">
+                    <h2>Financial Calendar 📅</h2>
+                    <p>Visual overview of your spending and pay dates.</p>
+                </div>
+            </header>
+
+            <section class="glass-panel">
+                <div class="calendar-header">
+                    <button id="prev-month" class="text-btn"><i class="ri-arrow-left-s-line"></i> Prev</button>
+                    <h3 id="calendar-month-year" style="margin:0;">Month Year</h3>
+                    <button id="next-month" class="text-btn">Next <i class="ri-arrow-right-s-line"></i></button>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="calendar-day-header">Sun</div>
+                    <div class="calendar-day-header">Mon</div>
+                    <div class="calendar-day-header">Tue</div>
+                    <div class="calendar-day-header">Wed</div>
+                    <div class="calendar-day-header">Thu</div>
+                    <div class="calendar-day-header">Fri</div>
+                    <div class="calendar-day-header">Sat</div>
+                </div>
+                <div class="calendar-grid" id="calendar-body">
+                    <!-- Calendar cells injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i></a>
+        <a href="calendar.html" class="nav-item active"><i class="ri-calendar-line"></i></a>
+        <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i></a>
+        <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i></a>
+        <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i></a>
+    </nav>
+
+    <script src="calendar.js"></script>
+</body>
+</html>

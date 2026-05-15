@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Expense Tracker</title>
+    <meta name="description" content="A premium and dynamic expense tracker to seamlessly manage your finances.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for visuals -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Authentication Screen -->
+    <div id="auth-root" class="auth-container">
+        <div class="auth-card glass-panel">
+            <div class="logo justify-center mb-2">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h1>Nexus</h1>
+            </div>
+            <h2 id="auth-title" class="text-center mb-1">Welcome Back</h2>
+            <p id="auth-subtitle" class="text-center text-muted mb-2">Sign in to manage your finances.</p>
+            
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required autocomplete="off">
+                </div>
+                <!-- Currency selector removed, handled in settings page -->
+                <button type="submit" class="primary-btn" id="auth-submit-btn">Sign In</button>
+            </form>
+            
+            <div class="text-center mt-2">
+                <button id="toggle-auth-mode" class="text-btn">Don't have an account? Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onboarding Screen (Overlay) -->
+    <div id="onboarding-overlay" class="locked-overlay" style="display: none; z-index: 100;">
+        <div class="auth-card glass-panel" style="max-width: 400px; width: 100%;">
+            <div class="logo justify-center mb-2">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h1>Nexus</h1>
+            </div>
+            <h2 class="text-center mb-1">Welcome!</h2>
+            <p class="text-center text-muted mb-2">Let's set up your initial balance.</p>
+            
+            <form id="onboarding-form">
+                <div class="form-group">
+                    <label for="ob-balance">Current Balance</label>
+                    <input type="number" id="ob-balance" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="ob-cycle">Pay Cycle</label>
+                    <select id="ob-cycle" required>
+                        <option value="weekly">Weekly</option>
+                        <option value="daily">Daily</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ob-budget">Monthly Budget Goal</label>
+                    <input type="number" id="ob-budget" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <button type="submit" class="primary-btn">Complete Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Money Modal -->
+    <div id="add-money-overlay" class="locked-overlay" style="display: none; z-index: 100;">
+        <div class="auth-card glass-panel" style="max-width: 400px; width: 100%;">
+            <div class="panel-header flex justify-between items-center mb-2">
+                <h3 style="margin:0;">Add Additional Income</h3>
+                <button type="button" id="close-add-money" class="text-btn text-danger" style="background:none; border:none; cursor:pointer;"><i class="ri-close-line" style="font-size:1.5rem;"></i></button>
+            </div>
+            <form id="add-money-form">
+                <div class="form-group">
+                    <label for="am-desc">Source / Description</label>
+                    <input type="text" id="am-desc" placeholder="e.g. Side Hustle" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="am-amount">Amount</label>
+                    <input type="number" id="am-amount" placeholder="0.00" step="0.01" min="0.01" required>
+                </div>
+                <button type="submit" class="primary-btn">Add Income</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="app-root" class="app-container" style="display: none;">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h1>Nexus</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="ri-dashboard-line"></i> <span>Dashboard</span></a>
+                <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i> <span>Calendar</span></a>
+                <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i> <span>Smart Analytics</span></a>
+                <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i> <span>Budget Intelligence</span></a>
+                <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i> <span>Settings</span></a>
+                <a href="guide.html" class="nav-item"><i class="ri-book-read-line"></i> <span>User Guide</span></a>
+                <a href="premium.html" class="nav-item text-premium mt-auto"><i class="ri-vip-crown-fill"></i> <span>Upgrade Premium</span></a>
+                <a href="#" class="nav-item text-danger" id="logout-btn"><i class="ri-logout-box-r-line"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="greeting">
+                  <h2 id="user-greeting">Welcome back, <span id="user-name" class="highlight">User</span></h2>
+                </div>
+                <div class="header-actions" style="display: flex; gap: 15px; align-items: center;">
+                    <div class="time-view-selector" style="background: rgba(17, 24, 39, 0.7); border: 1px solid var(--panel-border); border-radius: var(--radius-sm); padding: 5px; display: flex; gap: 5px;">
+                        <button class="time-btn active" data-view="Daily" style="background: transparent; border: none; color: var(--text-muted); padding: 8px 15px; border-radius: 5px; cursor: pointer; transition: 0.3s; font-family: inherit;">Daily</button>
+                        <button class="time-btn" data-view="Weekly" style="background: transparent; border: none; color: var(--text-muted); padding: 8px 15px; border-radius: 5px; cursor: pointer; transition: 0.3s; font-family: inherit;">Weekly</button>
+                        <button class="time-btn" data-view="Monthly" style="background: transparent; border: none; color: var(--text-muted); padding: 8px 15px; border-radius: 5px; cursor: pointer; transition: 0.3s; font-family: inherit;">Monthly</button>
+                    </div>
+                    <div class="user-profile">
+                        <img id="user-avatar" src="https://ui-avatars.com/api/?name=User&background=3b82f6&color=fff" alt="User Profile" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Metrics Summary -->
+            <section class="metrics-grid">
+                <div class="metric-card gradient-4">
+                    <div class="metric-icon"><i class="ri-wallet-3-line"></i></div>
+                    <div class="metric-info">
+                        <p>Initial Balance</p>
+                        <h3 id="initial-balance">0.00</h3>
+                    </div>
+                </div>
+                <div class="metric-card gradient-1">
+                    <div class="metric-icon"><i class="ri-funds-line"></i></div>
+                    <div class="metric-info">
+                        <p>Additional Income</p>
+                        <h3 id="additional-income">0.00</h3>
+                    </div>
+                    <button id="open-add-money-btn" class="add-money-btn" style="position: absolute; right: 15px; top: 15px; background: rgba(255,255,255,0.2); border: none; width: 30px; height: 30px; border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; transition: 0.3s;"><i class="ri-add-line"></i></button>
+                </div>
+                <div class="metric-card gradient-1" style="background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);">
+                    <div class="metric-icon"><i class="ri-money-dollar-circle-line"></i></div>
+                    <div class="metric-info">
+                        <p>Total Spent</p>
+                        <h3 id="total-spent">0.00</h3>
+                    </div>
+                </div>
+                <div class="metric-card gradient-2">
+                    <div class="metric-icon"><i class="ri-safe-line"></i></div>
+                    <div class="metric-info">
+                        <p>Remaining Balance</p>
+                        <h3 id="remaining-balance">0.00</h3>
+                    </div>
+                </div>
+                <div class="metric-card gradient-3">
+                    <div class="metric-icon"><i class="ri-exchange-line"></i></div>
+                    <div class="metric-info">
+                        <p>Transactions</p>
+                        <h3 id="transaction-count">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <div class="content-grid">
+                <!-- Left Column: Add Expense & Chart -->
+                <div class="left-column">
+                    <!-- Add Expense Form -->
+                    <section class="glass-panel add-expense-section">
+                        <div class="panel-header">
+                            <h3>Add New Expense</h3>
+                        </div>
+                        <form id="expense-form">
+                            <div class="form-group">
+                                <label for="desc">Description</label>
+                                <input type="text" id="desc" placeholder="e.g. Groceries" required autocomplete="off">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="amount">Amount (<span id="amount-currency-label">$</span>)</label>
+                                    <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="date">Date</label>
+                                    <input type="date" id="date" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <div class="category-selector">
+                                    <select id="category" required>
+                                        <option value="" disabled selected>Select Category</option>
+                                        <option value="Food">Food</option>
+                                        <option value="Transport">Transport</option>
+                                        <option value="Housing">Housing</option>
+                                        <option value="Health">Health</option>
+                                        <option value="Shopping">Shopping</option>
+                                        <option value="Entertainment">Entertainment</option>
+                                        <option value="Utilities">Utilities</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="primary-btn"><i class="ri-add-line"></i> Add Expense</button>
+                        </form>
+                    </section>
+
+                    <!-- Chart Section -->
+                    <section class="glass-panel chart-section">
+                        <div class="panel-header">
+                            <h3>Spending by Category</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column: Recent Expenses & Filters -->
+                <div class="right-column">
+                    <section class="glass-panel transactions-section">
+                        <div class="panel-header">
+                            <h3>Recent Expenses</h3>
+                        </div>
+                        <div class="filter-container">
+                            <p class="filter-label">Filter by Category:</p>
+                            <div class="category-filters" id="category-filters">
+                                <button class="filter-btn active" data-filter="All">All</button>
+                                <button class="filter-btn" data-filter="Food">Food</button>
+                                <button class="filter-btn" data-filter="Transport">Transport</button>
+                                <button class="filter-btn" data-filter="Housing">Housing</button>
+                                <button class="filter-btn" data-filter="Health">Health</button>
+                                <button class="filter-btn" data-filter="Shopping">Shopping</button>
+                                <button class="filter-btn" data-filter="Entertainment">Entertainment</button>
+                                <button class="filter-btn" data-filter="Utilities">Utilities</button>
+                                <button class="filter-btn" data-filter="Other">Other</button>
+                            </div>
+                        </div>
+
+                        <div class="expense-list" id="expense-list">
+                            <!-- Expense items will be injected here -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active"><i class="ri-dashboard-line"></i></a>
+        <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i></a>
+        <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i></a>
+        <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i></a>
+        <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i></a>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>

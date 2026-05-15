@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Guide - Nexus Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .guide-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+        .back-btn:hover {
+            color: var(--primary-hover);
+        }
+        .guide-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .guide-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .guide-hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="guide-container">
+        <a href="index.html" class="back-btn"><i class="ri-arrow-left-line"></i> Back to Dashboard</a>
+        
+        <div class="guide-hero">
+            <h1>Nexus User Guide</h1>
+            <p>Master your personal finances with these simple steps.</p>
+        </div>
+
+        <div class="glass-panel">
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-user-settings-line"></i></div>
+                <div class="step-text">
+                    <h4>1. Account Settings & Balance</h4>
+                    <p>Go to <strong>Settings</strong> to update your Username, Password, Currency, and your Initial Balance (the total amount of money you are starting with). Your remaining balance will automatically calculate as you log expenses.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-add-circle-line"></i></div>
+                <div class="step-text">
+                    <h4>2. Adding Expenses</h4>
+                    <p>Fill out the description, amount, date, and category in the "Add New Expense" form on the dashboard, then click the blue Add Expense button. The amount will be deducted from your Initial Balance.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-filter-3-line"></i></div>
+                <div class="step-text">
+                    <h4>3. Filtering</h4>
+                    <p>Click any category pill (e.g. "Food" or "Transport") above your recent expenses to view only the transactions matching that category.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-bar-chart-grouped-line"></i></div>
+                <div class="step-text">
+                    <h4>4. Viewing Insights</h4>
+                    <p>Your total spending across categories is automatically updated and visualized in the Dashboard Bar Chart for quick analysis.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-delete-bin-line"></i></div>
+                <div class="step-text">
+                    <h4>5. Removing Entries</h4>
+                    <p>Hover over any expense in the list and click the red trash icon that appears to permanently delete it. Your remaining balance will recalculate.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

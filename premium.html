@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Premium Upgrade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .premium-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .premium-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.5s ease;
+        }
+        .premium-hero h1 {
+            font-size: 3rem;
+            color: #f59e0b;
+            text-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+            margin-bottom: 1rem;
+        }
+        .premium-hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h1>Nexus</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i> <span>Dashboard</span></a>
+                <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i> <span>Calendar</span></a>
+                <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i> <span>Smart Analytics</span></a>
+                <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i> <span>Budget Intelligence</span></a>
+                <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i> <span>Settings</span></a>
+                <a href="guide.html" class="nav-item"><i class="ri-book-read-line"></i> <span>User Guide</span></a>
+                <a href="premium.html" class="nav-item active text-premium mt-auto"><i class="ri-vip-crown-fill"></i> <span>Upgrade Premium</span></a>
+                <a href="#" class="nav-item text-danger" id="logout-btn"><i class="ri-logout-box-r-line"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="premium-container">
+                <div class="premium-hero">
+                    <h1><i class="ri-vip-crown-fill"></i> Nexus Premium</h1>
+                    <p>Unlock the ultimate financial intelligence suite. Get AI predictions, custom categories, unlimited analytics, and take total control of your money.</p>
+                </div>
+
+                <div id="active-premium-status" class="glass-panel text-center mb-2" style="display: none;">
+                    <h2 class="text-premium">You are a Premium Member!</h2>
+                    <p class="text-muted mt-1">Thank you for your support. All premium features are currently unlocked.</p>
+                </div>
+
+                <div class="pricing-grid" id="pricing-plans">
+                    <!-- Monthly -->
+                    <div class="pricing-card">
+                        <h3>Monthly</h3>
+                        <p class="text-muted">Flexible control</p>
+                        <div class="pricing-price">$2.99<span style="font-size: 1rem; color: var(--text-muted);">/mo</span></div>
+                        <ul>
+                            <li><i class="ri-check-line"></i> AI Spending Predictions</li>
+                            <li><i class="ri-check-line"></i> Unlimited Categories</li>
+                            <li><i class="ri-check-line"></i> Savings Goal Tracker</li>
+                            <li><i class="ri-check-line"></i> Subscriptions Tracker</li>
+                        </ul>
+                        <button class="primary-btn upgrade-action-btn" data-plan="monthly">Choose Monthly</button>
+                    </div>
+                    
+                    <!-- Yearly -->
+                    <div class="pricing-card popular">
+                        <h3>Yearly</h3>
+                        <p class="text-muted">Save 44%</p>
+                        <div class="pricing-price">$19.99<span style="font-size: 1rem; color: var(--text-muted);">/yr</span></div>
+                        <ul>
+                            <li><i class="ri-check-line"></i> All Premium Features</li>
+                            <li><i class="ri-check-line"></i> Export to PDF</li>
+                            <li><i class="ri-check-line"></i> Smart Budget Recommendations</li>
+                            <li><i class="ri-check-line"></i> Priority Support</li>
+                        </ul>
+                        <button class="primary-btn upgrade-action-btn" data-plan="yearly" style="background: var(--gradient-3);">Choose Yearly</button>
+                    </div>
+
+                    <!-- Lifetime -->
+                    <div class="pricing-card">
+                        <h3>Lifetime</h3>
+                        <p class="text-muted">Pay once, yours forever</p>
+                        <div class="pricing-price">$49.99<span style="font-size: 1rem; color: var(--text-muted);">/once</span></div>
+                        <ul>
+                            <li><i class="ri-check-line"></i> All Premium Features</li>
+                            <li><i class="ri-check-line"></i> Lifetime Updates</li>
+                            <li><i class="ri-check-line"></i> Early Access Features</li>
+                            <li><i class="ri-check-line"></i> One-time payment</li>
+                        </ul>
+                        <button class="primary-btn upgrade-action-btn" data-plan="lifetime">Choose Lifetime</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i></a>
+        <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i></a>
+        <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i></a>
+        <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i></a>
+        <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i></a>
+    </nav>
+
+    <script src="premium.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Nexus Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h1>Nexus</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i> <span>Dashboard</span></a>
+                <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i> <span>Calendar</span></a>
+                <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i> <span>Smart Analytics</span></a>
+                <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i> <span>Budget Intelligence</span></a>
+                <a href="settings.html" class="nav-item active"><i class="ri-settings-4-line"></i> <span>Settings</span></a>
+                <a href="guide.html" class="nav-item"><i class="ri-book-read-line"></i> <span>User Guide</span></a>
+                <a href="premium.html" class="nav-item text-premium mt-auto"><i class="ri-vip-crown-fill"></i> <span>Upgrade Premium</span></a>
+                <a href="#" class="nav-item text-danger" id="logout-btn"><i class="ri-logout-box-r-line"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="greeting">
+                    <h2>Account Settings ⚙️</h2>
+                    <p>Manage your profile and preferences.</p>
+                </div>
+                <div class="user-profile">
+                    <img id="user-avatar" src="https://ui-avatars.com/api/?name=User&background=3b82f6&color=fff" alt="User Profile" class="avatar">
+                </div>
+            </header>
+
+            <div class="settings-container glass-panel">
+                <div class="panel-header">
+                    <h3>Edit Profile</h3>
+                </div>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label for="settings-username">Username</label>
+                        <input type="text" id="settings-username" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-password">New Password (leave blank to keep current)</label>
+                        <input type="password" id="settings-password" placeholder="Enter new password" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-currency">Preferred Currency</label>
+                        <select id="settings-currency" required>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="JPY">JPY (¥)</option>
+                            <option value="XAF">XAF (FCFA)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-balance">Base Balance (Salary)</label>
+                        <input type="number" id="settings-balance" step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label for="settings-daily-limit">Daily Spending Limit</label>
+                        <input type="number" id="settings-daily-limit" step="0.01" min="0" placeholder="e.g. 50.00">
+                    </div>
+                    <button type="submit" class="primary-btn">Save Changes</button>
+                </form>
+            </div>
+            <div class="settings-container glass-panel" style="margin-top: 2rem;">
+                <div class="panel-header">
+                    <h3>Data & Export</h3>
+                    <p class="text-muted" style="font-size: 0.9rem;">Download your financial history.</p>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button id="export-json-btn" class="primary-btn" style="background: var(--gradient-2);"><i class="ri-download-cloud-2-line"></i> Backup JSON</button>
+                    <button id="export-pdf-btn" class="primary-btn" style="background: var(--gradient-1);"><i class="ri-file-pdf-line"></i> Export PDF Statement</button>
+                </div>
+            </div>
+
+            <div class="settings-container glass-panel" style="margin-top: 2rem;">
+                <div class="panel-header">
+                    <h3>Group Budgeting</h3>
+                    <p class="text-muted" style="font-size: 0.9rem;">Join a shared workspace with friends or family.</p>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Workspace ID</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="workspace-id" placeholder="Enter Invite Code" style="flex:1;">
+                        <button class="primary-btn" id="join-workspace-btn" style="width:auto; margin-top:0;">Join</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i></a>
+        <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i></a>
+        <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i></a>
+        <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i></a>
+        <a href="settings.html" class="nav-item active"><i class="ri-settings-4-line"></i></a>
+    </nav>
+
+    <!-- Include html2pdf via CDN for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>
