@@ -31,6 +31,15 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // If username changed
         if (newUsername !== currentUser.username) {
+            if (currentUser.isAdmin || currentUser.username === 'smith') {
+                alert('The admin username cannot be changed.');
+                document.getElementById('settings-username').value = currentUser.username;
+                return;
+            }
+            if (newUsername.toLowerCase() === 'smith') {
+                alert('This username is reserved!');
+                return;
+            }
             if (users[newUsername]) {
                 alert('This username is already taken!');
                 return;

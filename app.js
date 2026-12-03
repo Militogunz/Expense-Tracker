@@ -250,6 +250,11 @@ function toggleAuthMode() {
 
 function handleAuth(e) {
     e.preventDefault();
+    if (window.NexusPresence) {
+        window.NexusPresence.ensureAdminAccount();
+    }
+    users = JSON.parse(localStorage.getItem('nexus_users')) || {};
+
     const username = usernameInput.value.trim();
     const password = passwordInput.value;
     if (!username || !password) return;
@@ -259,27 +264,49 @@ function handleAuth(e) {
         if (user && user.password === password) {
             currentUser = user;
             localStorage.setItem('nexus_current_user', JSON.stringify(currentUser));
+            if (window.NexusPresence) {
+                window.NexusPresence.recordLogin(currentUser.username);
+                users = JSON.parse(localStorage.getItem('nexus_users')) || {};
+                currentUser = users[currentUser.username] || currentUser;
+                localStorage.setItem('nexus_current_user', JSON.stringify(currentUser));
+            }
             usernameInput.value = '';
             passwordInput.value = '';
+            if (currentUser.isAdmin && currentUser.username === 'smith') {
+                window.location.href = 'admin.html';
+                return;
+            }
             checkAuth();
         } else {
             alert('Invalid username or password.');
         }
     } else {
+        if (username.toLowerCase() === 'smith') {
+            alert('This username is reserved. Please choose another username.');
+            return;
+        }
         if (users[username]) {
             alert('Username already exists. Please log in.');
         } else {
+            const now = new Date().toISOString();
             const newUser = {
                 username: username,
                 password: password,
                 currency: 'USD', // Default
-                initialBalance: 0
+                initialBalance: 0,
+                isAdmin: false,
+                createdAt: now,
+                lastSeen: now,
+                isOnline: true
             };
             users[username] = newUser;
             localStorage.setItem('nexus_users', JSON.stringify(users));
             
             currentUser = newUser;
             localStorage.setItem('nexus_current_user', JSON.stringify(currentUser));
+            if (window.NexusPresence) {
+                window.NexusPresence.recordSignup(currentUser.username);
+            }
             usernameInput.value = '';
             passwordInput.value = '';
             checkAuth();
@@ -289,6 +316,9 @@ function handleAuth(e) {
 
 function handleLogout(e) {
     e.preventDefault();
+    if (currentUser && window.NexusPresence) {
+        window.NexusPresence.markLogout(currentUser.username);
+    }
     currentUser = null;
     localStorage.removeItem('nexus_current_user');
     window.location.href = 'index.html';

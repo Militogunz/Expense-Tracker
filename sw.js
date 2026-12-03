@@ -1,8 +1,11 @@
-const CACHE_NAME = 'nexus-v1';
+const CACHE_NAME = 'nexus-v2';
 const ASSETS = [
     '/',
     '/index.html',
     '/app.js',
+    '/presence.js',
+    '/admin.html',
+    '/admin.js',
     '/styles.css',
     '/analytics.html',
     '/analytics.js',

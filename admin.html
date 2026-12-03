@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Admin Dashboard - Nexus Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #10b981;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulseRing 1.8s infinite;
+            flex-shrink: 0;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .admin-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .admin-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+            max-width: 340px;
+        }
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        .search-box input {
+            padding-left: 40px;
+        }
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        .accounts-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+        }
+        .accounts-table th {
+            text-align: left;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--panel-border);
+        }
+        .accounts-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--panel-border);
+            vertical-align: middle;
+        }
+        .accounts-table tr:last-child td {
+            border-bottom: none;
+        }
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-cell img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .status-online {
+            background: rgba(16, 185, 129, 0.14);
+            color: #10b981;
+        }
+        .status-offline {
+            background: rgba(156, 163, 175, 0.12);
+            color: var(--text-muted);
+        }
+        .offline-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #6b7280;
+            flex-shrink: 0;
+        }
+        .subtext {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .crown-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.72rem;
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.12);
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-left: 6px;
+        }
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            max-height: 460px;
+            overflow-y: auto;
+        }
+        .event-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--panel-border);
+        }
+        .event-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .event-signup { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .event-login { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .event-logout { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+        .scope-note {
+            margin-top: 1.5rem;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        @media (max-width: 1200px) {
+            .admin-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .admin-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="admin-root" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h1>Nexus</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i> <span>Dashboard</span></a>
+                <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i> <span>Calendar</span></a>
+                <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i> <span>Smart Analytics</span></a>
+                <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i> <span>Budget Intelligence</span></a>
+                <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i> <span>Settings</span></a>
+                <a href="guide.html" class="nav-item"><i class="ri-book-read-line"></i> <span>User Guide</span></a>
+                <a href="admin.html" class="nav-item active"><i class="ri-shield-user-line"></i> <span>Live Admin</span></a>
+                <a href="premium.html" class="nav-item text-premium mt-auto"><i class="ri-vip-crown-fill"></i> <span>Upgrade Premium</span></a>
+                <a href="#" class="nav-item text-danger" id="logout-btn"><i class="ri-logout-box-r-line"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="greeting">
+                    <h2>Live Admin Dashboard</h2>
+                    <p>Monitor created accounts, live online presence, and last seen activity.</p>
+                </div>
+                <div class="header-actions" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                    <span class="live-pill"><span class="pulse-dot"></span> Live Sync Active</span>
+                    <span class="admin-badge"><i class="ri-shield-check-fill"></i> Admin: <span id="admin-username">smith</span></span>
+                </div>
+            </header>
+
+            <!-- Summary Metrics -->
+            <section class="admin-metrics">
+                <div class="metric-card gradient-4">
+                    <div class="metric-icon"><i class="ri-group-line"></i></div>
+                    <div class="metric-info">
+                        <p>Created Accounts</p>
+                        <h3 id="stat-total-accounts">0</h3>
+                    </div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+                    <div class="metric-icon"><i class="ri-user-follow-line"></i></div>
+                    <div class="metric-info">
+                        <p>Online Now</p>
+                        <h3 id="stat-online-accounts">0</h3>
+                    </div>
+                </div>
+                <div class="metric-card gradient-2">
+                    <div class="metric-icon"><i class="ri-time-line"></i></div>
+                    <div class="metric-info">
+                        <p>Offline Accounts</p>
+                        <h3 id="stat-offline-accounts">0</h3>
+                    </div>
+                </div>
+                <div class="metric-card gradient-3">
+                    <div class="metric-icon"><i class="ri-vip-crown-line"></i></div>
+                    <div class="metric-info">
+                        <p>Premium Members</p>
+                        <h3 id="stat-premium-accounts">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <div class="admin-grid">
+                <!-- Accounts Table -->
+                <section class="glass-panel">
+                    <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <h3 style="margin:0;">Registered Accounts</h3>
+                            <p class="text-muted" style="font-size: 0.85rem; margin-top: 2px;">Updated live as users sign up, sign in, or leave.</p>
+                        </div>
+                        <span class="text-muted" style="font-size: 0.82rem;" id="last-updated-text">Updated just now</span>
+                    </div>
+
+                    <div class="admin-controls">
+                        <div class="search-box">
+                            <i class="ri-search-line"></i>
+                            <input type="text" id="account-search" placeholder="Search by username...">
+                        </div>
+                        <div class="category-filters" id="status-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="online">Online</button>
+                            <button class="filter-btn" data-filter="offline">Offline</button>
+                            <button class="filter-btn" data-filter="premium">Premium</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="accounts-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Status</th>
+                                    <th>Last Seen</th>
+                                    <th>Created</th>
+                                    <th>Activity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accounts-table-body">
+                                <!-- Injected by admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="scope-note">
+                        <i class="ri-information-line" style="font-size: 1.2rem; color: #60a5fa; flex-shrink: 0;"></i>
+                        <span>Live presence syncs automatically across tabs and sessions in this browser (<code>localStorage</code> + <code>BroadcastChannel</code>).</span>
+                    </div>
+                </section>
+
+                <!-- Live Activity Feed -->
+                <section class="glass-panel">
+                    <div class="panel-header">
+                        <h3 style="margin:0;">Live Activity Feed</h3>
+                        <p class="text-muted" style="font-size: 0.85rem; margin-top: 2px;">Recent signups, logins, and logouts.</p>
+                    </div>
+                    <div class="event-list" id="admin-events-list">
+                        <!-- Injected by admin.js -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="ri-dashboard-line"></i></a>
+        <a href="calendar.html" class="nav-item"><i class="ri-calendar-line"></i></a>
+        <a href="analytics.html" class="nav-item"><i class="ri-bar-chart-box-line"></i></a>
+        <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i></a>
+        <a href="admin.html" class="nav-item active"><i class="ri-shield-user-line"></i></a>
+    </nav>
+
+    <script src="presence.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
