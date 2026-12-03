@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="styles.css">
     <style>
         .guide-container {
-            max-width: 800px;
-            margin: 4rem auto;
+            max-width: 900px;
+            margin: 3rem auto;
             padding: 2rem;
         }
         .back-btn {
@@ -32,34 +32,131 @@
         }
         .guide-hero h1 {
             font-size: 2.5rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
         }
         .guide-hero p {
             color: var(--text-muted);
             font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
         }
         .guide-step {
             display: flex;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
             align-items: flex-start;
         }
+        .guide-step:last-child {
+            margin-bottom: 0;
+        }
         .step-icon {
-            font-size: 1.8rem;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: rgba(59, 130, 246, 0.12);
             color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
             flex-shrink: 0;
         }
         .step-text h4 {
             font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+        .step-text p,
+        .step-text li {
+            color: var(--text-muted);
+            line-height: 1.65;
+            font-size: 0.96rem;
+        }
+        .step-text ul {
+            margin-top: 0.5rem;
+            padding-left: 1.2rem;
+        }
+        .step-text li {
+            margin-bottom: 0.35rem;
+        }
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .action-card {
+            background: rgba(17, 24, 39, 0.55);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+        .action-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+        .action-card h4 i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .action-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
             margin-bottom: 0.5rem;
         }
-        .step-text p {
-            color: var(--text-muted);
-            line-height: 1.6;
+        .action-card p:last-child {
+            margin-bottom: 0;
+        }
+        .tag-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #60a5fa;
+            margin-right: 4px;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 0.75rem;
+            padding: 12px 22px;
+            background: #10b981;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .whatsapp-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
         }
         .mb-2 { margin-bottom: 2rem; }
         .mt-2 { margin-top: 2rem; }
         .text-center { text-align: center; }
+
+        @media (max-width: 768px) {
+            .guide-container {
+                margin: 1rem auto;
+                padding: 1.25rem 1rem 6rem 1rem;
+            }
+            .guide-hero h1 {
+                font-size: 1.9rem;
+            }
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+            .guide-step {
+                gap: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -68,72 +165,170 @@
         
         <div class="guide-hero">
             <h1>Nexus User Guide</h1>
-            <p>Master your personal finances with these simple steps.</p>
+            <p>Learn how Nexus works, what to do on every screen, and how to get fast help whenever you need it.</p>
         </div>
 
+        <!-- How the App Works -->
         <div class="glass-panel mb-2">
             <div class="panel-header">
-                <h3 style="margin:0;">Core Features</h3>
+                <h3 style="margin:0;"><i class="ri-lightbulb-flash-line" style="color: var(--primary);"></i> How the App Works</h3>
+                <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.35rem;">Understand the core system behind your balance, pay cycles, and privacy.</p>
             </div>
+            
             <div class="guide-step">
-                <div class="step-icon"><i class="ri-user-smile-line"></i></div>
+                <div class="step-icon"><i class="ri-shield-user-line"></i></div>
                 <div class="step-text">
-                    <h4>1. Personalized Dashboard</h4>
-                    <p>Your dashboard now greets you by name with a premium gradient highlight. It's designed to make your financial tracking feel personal and state-of-the-art.</p>
+                    <h4>Private Local Storage</h4>
+                    <p>Your account, settings, and expense records are saved directly inside your device's browser storage. Nothing is uploaded to external servers, so your data stays private to you on this device.</p>
                 </div>
             </div>
+
             <div class="guide-step">
-                <div class="step-icon"><i class="ri-calendar-check-line"></i></div>
+                <div class="step-icon"><i class="ri-calculator-line"></i></div>
                 <div class="step-text">
-                    <h4>2. Flexible Pay Cycles</h4>
-                    <p>Choose from <strong>Daily</strong>, Weekly, or Monthly cycles. The new Daily option is perfect for tracking high-frequency expenses and resetting your balance every 24 hours.</p>
+                    <h4>How Your Balance Is Calculated</h4>
+                    <p>Your <strong>Remaining Balance</strong> updates automatically in real time using the formula: <strong>Initial Balance + Additional Income &minus; Total Spent</strong> for your active time view (Daily, Weekly, or Monthly).</p>
                 </div>
             </div>
+
             <div class="guide-step">
-                <div class="step-icon"><i class="ri-smartphone-line"></i></div>
+                <div class="step-icon"><i class="ri-refresh-line"></i></div>
                 <div class="step-text">
-                    <h4>3. Mobile-First Navigation</h4>
-                    <p>On mobile devices, a sleek <strong>Bottom Navigation Bar</strong> appears, giving you quick access to the Dashboard, Calendar, Analytics, and Budget tools with one tap.</p>
-                </div>
-            </div>
-            <div class="guide-step">
-                <div class="step-icon"><i class="ri-add-circle-line"></i></div>
-                <div class="step-text">
-                    <h4>4. Adding Expenses</h4>
-                    <p>Log your spending via the "Add New Expense" form. Your total spent and remaining balance update instantly across all views.</p>
+                    <h4>Automatic Pay Cycle Reset</h4>
+                    <p>During setup, you choose a <strong>Pay Cycle</strong> (Daily, Weekly, or Monthly). When your next pay date arrives, Nexus automatically archives your previous cycle's expenses, resets Additional Income to zero, and starts a fresh cycle while keeping your history safe for exports and reports.</p>
                 </div>
             </div>
         </div>
 
-        <!-- Premium Section -->
-        <div class="glass-panel" style="border-color: #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(31, 41, 55, 0.6) 100%);">
+        <!-- What to Do & How to Do It (Step-by-Step) -->
+        <div class="glass-panel mb-2">
             <div class="panel-header">
-                <h3 style="color: #f59e0b;"><i class="ri-vip-crown-fill"></i> Nexus Premium</h3>
-                <p class="text-muted" style="font-size: 0.9rem;">Unlock the full power of your financial intelligence.</p>
+                <h3 style="margin:0;"><i class="ri-compass-3-line" style="color: var(--primary);"></i> What to Do &amp; How to Do It</h3>
+                <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.35rem;">Follow these step-by-step instructions for every part of the app.</p>
             </div>
+
             <div class="guide-step">
-                <div class="step-icon" style="color: #f59e0b;"><i class="ri-robot-2-line"></i></div>
+                <div class="step-icon"><i class="ri-user-add-line"></i></div>
                 <div class="step-text">
-                    <h4>Smart Analytics</h4>
-                    <p>Get AI-powered spending predictions, detailed category breakdowns, and monthly comparisons to stay ahead of your habits.</p>
+                    <h4>1. Create Your Account &amp; Complete Initial Setup</h4>
+                    <ul>
+                        <li><strong>What to do:</strong> Register your personal profile and enter your starting financial details.</li>
+                        <li><strong>How to do it:</strong> On the sign-in screen, click <strong>Don't have an account? Sign Up</strong>, enter a username and password, and submit. On the welcome popup, enter your <strong>Current Balance</strong>, select your <strong>Pay Cycle</strong> (Daily, Weekly, or Monthly), set your <strong>Monthly Budget Goal</strong>, and click <strong>Complete Setup</strong>.</li>
+                    </ul>
                 </div>
             </div>
+
             <div class="guide-step">
-                <div class="step-icon" style="color: #f59e0b;"><i class="ri-safe-2-line"></i></div>
+                <div class="step-icon"><i class="ri-add-box-line"></i></div>
                 <div class="step-text">
-                    <h4>Savings Vault</h4>
-                    <p>Set specific savings goals (like a new phone or vacation) and track your progress with automated monthly contributions.</p>
+                    <h4>2. Log Expenses &amp; Add Extra Income</h4>
+                    <ul>
+                        <li><strong>What to do:</strong> Record every purchase you make and any extra money you receive during your cycle.</li>
+                        <li><strong>How to do it (Expenses):</strong> On the <strong>Dashboard</strong>, go to <strong>Add New Expense</strong>, type a description (e.g., <em>Groceries</em>), enter the amount, pick the date and category, and click <strong>Add Expense</strong>. To delete an accidental entry, hover over it in <strong>Recent Expenses</strong> and click the trash icon.</li>
+                        <li><strong>How to do it (Extra Income):</strong> Click the <strong>+</strong> button on the top-right corner of the <strong>Additional Income</strong> card, enter the source and amount, and click <strong>Add Income</strong>.</li>
+                    </ul>
                 </div>
             </div>
+
             <div class="guide-step">
-                <div class="step-icon" style="color: #f59e0b;"><i class="ri-refresh-line"></i></div>
+                <div class="step-icon"><i class="ri-filter-3-line"></i></div>
                 <div class="step-text">
-                    <h4>Subscription Tracker</h4>
-                    <p>Keep tabs on all your active subscriptions in one place, so you never miss a renewal or pay for what you don't use.</p>
+                    <h4>3. Switch Time Views &amp; Filter Categories</h4>
+                    <ul>
+                        <li><strong>What to do:</strong> Inspect how much you spent today, this week, or this month, and find where most of your money goes.</li>
+                        <li><strong>How to do it:</strong> Use the <strong>Daily / Weekly / Monthly</strong> buttons in the top header of the Dashboard to change the active time range. Under <strong>Recent Expenses</strong>, click any category button (such as <em>Food</em>, <em>Transport</em>, or <em>Utilities</em>) to filter the list, and check the <strong>Spending by Category</strong> bar chart on the left.</li>
+                    </ul>
                 </div>
             </div>
+
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-calendar-event-line"></i></div>
+                <div class="step-text">
+                    <h4>4. Track Daily Totals on the Financial Calendar</h4>
+                    <ul>
+                        <li><strong>What to do:</strong> Review spending per day across the month and see when your next payday is scheduled.</li>
+                        <li><strong>How to do it:</strong> Open <strong>Calendar</strong> from the navigation menu. Use <strong>Prev</strong> and <strong>Next</strong> to browse months. Today's date is highlighted in blue, your upcoming pay date has a green <strong>Pay Date</strong> badge, and days with spending display the daily total in red.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-icon"><i class="ri-settings-4-line"></i></div>
+                <div class="step-text">
+                    <h4>5. Customize Currency, Salary &amp; Daily Spending Alerts</h4>
+                    <ul>
+                        <li><strong>What to do:</strong> Switch your currency (USD, EUR, GBP, JPY, or XAF/FCFA), update your base balance, or protect yourself from overspending each day.</li>
+                        <li><strong>How to do it:</strong> Go to <strong>Settings</strong>, update your <strong>Preferred Currency</strong>, <strong>Base Balance (Salary)</strong>, or <strong>Daily Spending Limit</strong>, and click <strong>Save Changes</strong>. Whenever a new expense pushes you over your daily limit, Nexus will alert you right away.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Feature Reference & Premium Tools -->
+        <div class="glass-panel mb-2" style="border-color: #f59e0b; background: rgba(245, 158, 11, 0.05);">
+            <div class="panel-header">
+                <h3 style="color: #f59e0b; margin:0;"><i class="ri-vip-crown-fill"></i> Smart Analytics, Budgets &amp; Exports (Premium)</h3>
+                <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.35rem;">How to use the advanced tools once unlocked on the <strong>Upgrade Premium</strong> page.</p>
+            </div>
+
+            <div class="action-grid">
+                <div class="action-card">
+                    <h4><i class="ri-bar-chart-box-line"></i> Smart Analytics</h4>
+                    <p><span class="tag-label">What:</span> View your Spending Score (/100), AI runway prediction, monthly comparison chart, and personalized tips.</p>
+                    <p><span class="tag-label">How:</span> Open <strong>Smart Analytics</strong> from the sidebar after logging at least a few expenses.</p>
+                </div>
+                <div class="action-card">
+                    <h4><i class="ri-pie-chart-2-line"></i> Category Limits</h4>
+                    <p><span class="tag-label">What:</span> Set monthly spending caps per category and get warned before you overspend.</p>
+                    <p><span class="tag-label">How:</span> Open <strong>Budget Intelligence</strong>, click <strong>Set Limit</strong>, pick a category, enter a monthly limit, and save.</p>
+                </div>
+                <div class="action-card">
+                    <h4><i class="ri-safe-2-line"></i> Savings Vault &amp; Custom Categories</h4>
+                    <p><span class="tag-label">What:</span> Track savings targets and create your own expense categories.</p>
+                    <p><span class="tag-label">How:</span> In <strong>Budget Intelligence</strong>, click <strong>Add Goal</strong> to create a target, or type a name under <strong>Custom Categories</strong> and click <strong>Add Category</strong>.</p>
+                </div>
+                <div class="action-card">
+                    <h4><i class="ri-file-download-line"></i> JSON &amp; PDF Statements</h4>
+                    <p><span class="tag-label">What:</span> Download a backup of your expenses or generate a printable PDF statement.</p>
+                    <p><span class="tag-label">How:</span> Open <strong>Settings &rarr; Data &amp; Export</strong> and click <strong>Backup JSON</strong> or <strong>Export PDF Statement</strong>.</p>
+                </div>
+            </div>
+
             <div class="text-center mt-2">
-                <a href="premium.html" class="primary-btn" style="width: auto; display: inline-flex; background: var(--gradient-3);">View Premium Plans</a>
+                <a href="premium.html" class="primary-btn" style="width: auto; display: inline-flex; background: var(--gradient-3);">Explore Premium Plans</a>
+            </div>
+        </div>
+
+        <!-- Troubleshooting & Support Section -->
+        <div class="glass-panel" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(31, 41, 55, 0.65) 100%); border-color: #10b981;">
+            <div class="panel-header">
+                <h3 style="color: #10b981; margin:0;"><i class="ri-whatsapp-line"></i> Problems or Questions? Contact Us on WhatsApp</h3>
+                <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.35rem;">Quick troubleshooting tips and direct support if anything goes wrong.</p>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;"><i class="ri-tools-line"></i></div>
+                <div class="step-text">
+                    <h4>Quick Troubleshooting</h4>
+                    <ul>
+                        <li><strong>Don't see an expense you added?</strong> Check whether your Dashboard is set to <em>Daily</em> instead of <em>Weekly</em> or <em>Monthly</em>, or if a Category filter is active.</li>
+                        <li><strong>Wrong currency symbol?</strong> Go to <strong>Settings</strong>, choose your preferred currency, and click <strong>Save Changes</strong>.</li>
+                        <li><strong>Keep your data safe:</strong> Since data is stored in your browser, avoid clearing site data/cache without exporting a backup first, and use the same browser/device to log back in.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="guide-step" style="margin-bottom: 0;">
+                <div class="step-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;"><i class="ri-customer-service-2-line"></i></div>
+                <div class="step-text">
+                    <h4>Direct WhatsApp Support</h4>
+                    <p>If you experience any problems, errors, or need help using Nexus Expense Tracker, please contact us directly on <strong>WhatsApp</strong>:</p>
+                    <h3 style="margin: 10px 0 4px 0; color: #10b981; font-size: 1.5rem;">+237 673359909</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">Tap the button below to start a WhatsApp chat for technical support and assistance.</p>
+                    <a href="https://wa.me/237673359909" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+                        <i class="ri-whatsapp-fill" style="font-size: 1.25rem;"></i> Chat on WhatsApp (+237 673359909)
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -146,6 +341,5 @@
         <a href="budget.html" class="nav-item"><i class="ri-pie-chart-2-line"></i></a>
         <a href="settings.html" class="nav-item"><i class="ri-settings-4-line"></i></a>
     </nav>
-
 </body>
 </html>
