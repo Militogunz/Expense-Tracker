@@ -186,6 +186,49 @@
         .event-signup { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
         .event-login { background: rgba(16, 185, 129, 0.15); color: #10b981; }
         .event-logout { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+        .event-premium { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .code-gen-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+            margin-bottom: 1.25rem;
+        }
+        .generated-code-banner {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            margin-bottom: 1.25rem;
+        }
+        .generated-code-banner.show {
+            display: flex;
+        }
+        .secret-code-pill {
+            font-family: monospace;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #6ee7b7;
+        }
+        .code-status-unused {
+            background: rgba(245, 158, 11, 0.14);
+            color: #fbbf24;
+        }
+        .code-status-used {
+            background: rgba(16, 185, 129, 0.14);
+            color: #10b981;
+        }
+        @media (max-width: 768px) {
+            .code-gen-row {
+                grid-template-columns: 1fr;
+            }
+        }
         .scope-note {
             margin-top: 1.5rem;
             padding: 12px 16px;
@@ -337,6 +380,68 @@
                     </div>
                 </section>
             </div>
+
+            <!-- Secret Code Generator for WhatsApp Payments -->
+            <section class="glass-panel" style="margin-top: 2rem; border-color: rgba(245, 158, 11, 0.3);">
+                <div class="panel-header">
+                    <h3 style="margin:0; color: #f59e0b;"><i class="ri-key-2-fill"></i> Premium Secret Code Generator</h3>
+                    <p class="text-muted" style="font-size: 0.88rem; margin-top: 4px;">
+                        After confirming a user's WhatsApp payment on <strong>+237 673359909</strong>, generate a single-use secret code below and send it to them.
+                    </p>
+                </div>
+
+                <form id="generate-code-form" class="code-gen-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="code-plan-select">Premium Plan</label>
+                        <select id="code-plan-select" required>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly" selected>Yearly</option>
+                            <option value="lifetime">Lifetime</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="code-target-user">Assign to User (Optional)</label>
+                        <select id="code-target-user">
+                            <option value="">Any User</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="primary-btn" style="width: auto; margin-top: 0; padding: 12px 20px; background: var(--gradient-3);">
+                        <i class="ri-sparkling-line"></i> Generate Secret Code
+                    </button>
+                </form>
+
+                <div id="generated-code-banner" class="generated-code-banner">
+                    <div>
+                        <span class="text-muted" style="font-size: 0.8rem; display: block;">Generated Secret Code</span>
+                        <span id="latest-generated-code" class="secret-code-pill">NXY-XXXXXX-XXXX</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" id="copy-latest-code-btn" class="text-btn" style="background: rgba(16, 185, 129, 0.15); color: #6ee7b7;">
+                            <i class="ri-file-copy-line"></i> Copy Code
+                        </button>
+                        <a id="send-code-wa-btn" href="https://wa.me/237673359909" target="_blank" rel="noopener noreferrer" class="text-btn" style="background: #10b981; color: #fff;">
+                            <i class="ri-whatsapp-fill"></i> Share via WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="accounts-table">
+                        <thead>
+                            <tr>
+                                <th>Secret Code</th>
+                                <th>Plan</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="codes-table-body">
+                            <!-- Injected by admin.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </main>
     </div>
 

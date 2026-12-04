@@ -14,7 +14,7 @@
         }
         .premium-hero {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
             animation: fadeIn 0.5s ease;
         }
         .premium-hero h1 {
@@ -24,10 +24,119 @@
             margin-bottom: 1rem;
         }
         .premium-hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 620px;
             margin: 0 auto;
+        }
+        .currency-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1.25rem;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #93c5fd;
+            font-size: 0.9rem;
+        }
+        .currency-pill a {
+            color: #60a5fa;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+        .redeem-panel {
+            margin-top: 2.5rem;
+            border-color: rgba(16, 185, 129, 0.35);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(31, 41, 55, 0.65) 100%);
+        }
+        .redeem-form-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .redeem-form-row input {
+            flex: 1;
+            min-width: 220px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+        }
+        .redeem-form-row button {
+            width: auto;
+            margin-top: 0;
+            padding: 12px 22px;
+            background: #10b981;
+        }
+        .redeem-form-row button:hover {
+            background: #059669;
+        }
+        .code-feedback {
+            margin-top: 0.85rem;
+            font-size: 0.92rem;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+        }
+        .code-feedback.error {
+            display: flex;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+        }
+        .code-feedback.success {
+            display: flex;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+        .payment-summary-box {
+            background: rgba(17, 24, 39, 0.65);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        .payment-amount-highlight {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #10b981;
+            margin-top: 4px;
+        }
+        .whatsapp-pay-btn {
+            display: inline-flex;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 18px;
+            border-radius: var(--radius-sm);
+            background: #10b981;
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            margin-bottom: 1.25rem;
+        }
+        .whatsapp-pay-btn:hover {
+            background: #059669;
+        }
+        .step-divider {
+            border-top: 1px solid var(--panel-border);
+            padding-top: 1.15rem;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 900px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing-card.popular {
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -57,11 +166,15 @@
                 <div class="premium-hero">
                     <h1><i class="ri-vip-crown-fill"></i> Nexus Premium</h1>
                     <p>Unlock the ultimate financial intelligence suite. Get AI predictions, custom categories, unlimited analytics, and take total control of your money.</p>
+                    <div class="currency-pill" id="currency-indicator">
+                        <i class="ri-coins-line"></i>
+                        <span>Prices shown in <strong id="active-currency-name">USD</strong> &bull; <a href="settings.html">Change Currency</a></span>
+                    </div>
                 </div>
 
                 <div id="active-premium-status" class="glass-panel text-center mb-2" style="display: none;">
-                    <h2 class="text-premium">You are a Premium Member!</h2>
-                    <p class="text-muted mt-1">Thank you for your support. All premium features are currently unlocked.</p>
+                    <h2 class="text-premium" id="premium-status-title">You are a Premium Member!</h2>
+                    <p class="text-muted mt-1" id="premium-status-desc">Thank you for your support. All premium features are currently unlocked.</p>
                 </div>
 
                 <div class="pricing-grid" id="pricing-plans">
@@ -69,7 +182,7 @@
                     <div class="pricing-card">
                         <h3>Monthly</h3>
                         <p class="text-muted">Flexible control</p>
-                        <div class="pricing-price">$2.99<span style="font-size: 1rem; color: var(--text-muted);">/mo</span></div>
+                        <div class="pricing-price"><span id="price-monthly">$2.99</span><span style="font-size: 1rem; color: var(--text-muted);">/mo</span></div>
                         <ul>
                             <li><i class="ri-check-line"></i> AI Spending Predictions</li>
                             <li><i class="ri-check-line"></i> Unlimited Categories</li>
@@ -83,7 +196,7 @@
                     <div class="pricing-card popular">
                         <h3>Yearly</h3>
                         <p class="text-muted">Save 44%</p>
-                        <div class="pricing-price">$19.99<span style="font-size: 1rem; color: var(--text-muted);">/yr</span></div>
+                        <div class="pricing-price"><span id="price-yearly">$19.99</span><span style="font-size: 1rem; color: var(--text-muted);">/yr</span></div>
                         <ul>
                             <li><i class="ri-check-line"></i> All Premium Features</li>
                             <li><i class="ri-check-line"></i> Export to PDF</li>
@@ -97,7 +210,7 @@
                     <div class="pricing-card">
                         <h3>Lifetime</h3>
                         <p class="text-muted">Pay once, yours forever</p>
-                        <div class="pricing-price">$49.99<span style="font-size: 1rem; color: var(--text-muted);">/once</span></div>
+                        <div class="pricing-price"><span id="price-lifetime">$49.99</span><span style="font-size: 1rem; color: var(--text-muted);">/once</span></div>
                         <ul>
                             <li><i class="ri-check-line"></i> All Premium Features</li>
                             <li><i class="ri-check-line"></i> Lifetime Updates</li>
@@ -107,8 +220,59 @@
                         <button class="primary-btn upgrade-action-btn" data-plan="lifetime">Choose Lifetime</button>
                     </div>
                 </div>
+
+                <!-- Direct Secret Code Activation Panel -->
+                <div class="glass-panel redeem-panel" id="redeem-section">
+                    <div class="panel-header" style="margin-bottom: 0.75rem;">
+                        <h3 style="margin:0; color: #10b981;"><i class="ri-key-2-line"></i> Already Paid via WhatsApp? Enter Your Secret Code</h3>
+                        <p class="text-muted" style="font-size: 0.92rem; margin-top: 0.35rem;">
+                            After sending your payment to <strong>+237 673359909</strong> on WhatsApp, enter the secret code you received below to unlock Premium immediately.
+                        </p>
+                    </div>
+                    <form id="inline-redeem-form" class="redeem-form-row">
+                        <input type="text" id="inline-secret-code" placeholder="Enter secret code (e.g. NXY-XXXXXX-XXXX)" required autocomplete="off">
+                        <button type="submit" class="primary-btn"><i class="ri-lock-unlock-line"></i> Activate Premium</button>
+                    </form>
+                    <div id="inline-code-feedback" class="code-feedback"></div>
+                </div>
             </div>
         </main>
+    </div>
+
+    <!-- WhatsApp Payment & Secret Code Modal -->
+    <div id="payment-modal" class="locked-overlay" style="display: none; z-index: 100;">
+        <div class="auth-card glass-panel" style="max-width: 460px; width: 100%; text-align: left;">
+            <div class="panel-header flex justify-between items-center mb-2" style="margin-bottom: 1rem;">
+                <h3 style="margin:0;"><i class="ri-whatsapp-line" style="color:#10b981;"></i> Complete Premium Upgrade</h3>
+                <button type="button" id="close-payment-modal" class="text-btn text-danger" style="padding:4px;"><i class="ri-close-line" style="font-size:1.5rem;"></i></button>
+            </div>
+
+            <div class="payment-summary-box">
+                <div class="text-muted" style="font-size: 0.85rem;">Selected Plan: <strong id="modal-plan-name" style="color: var(--text-main);">Yearly</strong></div>
+                <div class="payment-amount-highlight" id="modal-plan-amount">$19.99</div>
+                <div class="text-muted" style="font-size: 0.82rem; margin-top: 4px;">
+                    Step 1: Send this exact amount via WhatsApp payment to <strong style="color:#10b981;">+237 673359909</strong> (see <a href="guide.html" style="color:#60a5fa;">User Guide</a>).
+                </div>
+            </div>
+
+            <a id="modal-whatsapp-link" href="https://wa.me/237673359909" target="_blank" rel="noopener noreferrer" class="whatsapp-pay-btn">
+                <i class="ri-whatsapp-fill" style="font-size: 1.3rem;"></i> Pay on WhatsApp (+237 673359909)
+            </a>
+
+            <div class="step-divider">
+                <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 0.75rem;">
+                    Step 2: Once your payment is confirmed, enter the <strong>Secret Code</strong> sent to you:
+                </p>
+                <form id="modal-redeem-form">
+                    <div class="form-group">
+                        <label for="modal-secret-code">Secret Activation Code</label>
+                        <input type="text" id="modal-secret-code" placeholder="e.g. NXY-XXXXXX-XXXX" required autocomplete="off" style="text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;">
+                    </div>
+                    <div id="modal-code-feedback" class="code-feedback" style="margin-bottom: 0.75rem;"></div>
+                    <button type="submit" class="primary-btn" style="background: #10b981;"><i class="ri-vip-crown-fill"></i> Unlock Premium Features</button>
+                </form>
+            </div>
+        </div>
     </div>
 
     <!-- Mobile Bottom Navigation -->

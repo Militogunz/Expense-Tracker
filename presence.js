@@ -3,10 +3,45 @@
     const CURRENT_USER_KEY = 'nexus_current_user';
     const SESSIONS_KEY = 'nexus_active_sessions';
     const EVENTS_KEY = 'nexus_admin_events';
+    const CODES_KEY = 'nexus_premium_codes';
+    const USED_CODES_KEY = 'nexus_used_codes';
     const CHANNEL_NAME = 'nexus_presence_channel';
     const HEARTBEAT_MS = 3000;
     const SESSION_TTL_MS = 10000;
     const MAX_EVENTS = 50;
+    const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const CODE_SECRET = 'NEXUS-SMITH-2026-KEY';
+    const WHATSAPP_NUMBER = '+237 673359909';
+    const WHATSAPP_WA_ID = '237673359909';
+
+    const CURRENCY_META = {
+        USD: { locale: 'en-US', currency: 'USD', decimals: 2 },
+        EUR: { locale: 'de-DE', currency: 'EUR', decimals: 2 },
+        GBP: { locale: 'en-GB', currency: 'GBP', decimals: 2 },
+        JPY: { locale: 'ja-JP', currency: 'JPY', decimals: 0 },
+        XAF: { locale: 'fr-FR', currency: 'XAF', decimals: 0 }
+    };
+
+    const PLAN_PRICES = {
+        monthly: {
+            label: 'Monthly',
+            period: '/mo',
+            prefix: 'NXM',
+            amounts: { USD: 2.99, EUR: 2.79, GBP: 2.39, JPY: 450, XAF: 1800 }
+        },
+        yearly: {
+            label: 'Yearly',
+            period: '/yr',
+            prefix: 'NXY',
+            amounts: { USD: 19.99, EUR: 18.49, GBP: 15.99, JPY: 3000, XAF: 12000 }
+        },
+        lifetime: {
+            label: 'Lifetime',
+            period: '/once',
+            prefix: 'NXL',
+            amounts: { USD: 49.99, EUR: 45.99, GBP: 39.49, JPY: 7500, XAF: 30000 }
+        }
+    };
 
     let channel = null;
     try {
@@ -61,6 +96,8 @@
             username: 'smith',
             password: existing.password || 'smith123',
             isAdmin: true,
+            isPremium: true,
+            premiumPlan: 'unlimited',
             hasCompletedOnboarding: true,
             currency: existing.currency || 'USD',
             baseBalance: existing.baseBalance ?? 0,
@@ -69,9 +106,11 @@
             createdAt: existing.createdAt || now
         };
 
-        // Always enforce exact admin credentials and permissions
+        // Always enforce exact admin credentials, permissions, and unlimited premium access
         adminUser.password = 'smith123';
         adminUser.isAdmin = true;
+        adminUser.isPremium = true;
+        adminUser.premiumPlan = 'unlimited';
 
         users['smith'] = adminUser;
         writeJSON(USERS_KEY, users);
@@ -379,6 +418,149 @@
         }
     }, true);
 
+    function formatPlanPrice(planKey, currencyCode) {
+        const plan = PLAN_PRICES[planKey];
+        if (!plan) return '';
+        const code = CURRENCY_META[currencyCode] ? currencyCode : 'USD';
+        const meta = CURRENCY_META[code];
+        const amount = plan.amounts[code] ?? plan.amounts.USD;
+        return new Intl.NumberFormat(meta.locale, {
+            style: 'currency',
+            currency: meta.currency,
+            minimumFractionDigits: meta.decimals,
+            maximumFractionDigits: meta.decimals
+        }).format(amount);
+    }
+
+    function computeCodeSignature(prefix, nonce, targetScope) {
+        const input = `${prefix}:${nonce}:${targetScope}:${CODE_SECRET}`;
+        let h1 = 0x811c9dc5;
+        let h2 = 0x9e3779b9;
+        for (let i = 0; i < input.length; i++) {
+            const c = input.charCodeAt(i);
+            h1 ^= c;
+            h1 = Math.imul(h1, 0x01000193);
+            h2 = Math.imul(h2 ^ c, 0x85ebca6b);
+        }
+        const combined = ((h1 >>> 0) ^ (h2 >>> 0)) >>> 0;
+        let sig = '';
+        let val = combined;
+        for (let i = 0; i < 4; i++) {
+            sig += CODE_ALPHABET[val % CODE_ALPHABET.length];
+            val = Math.floor(val / CODE_ALPHABET.length) + (i * 7 + 3);
+        }
+        return sig;
+    }
+
+    function generatePremiumCode(planKey, targetUsername) {
+        const plan = PLAN_PRICES[planKey];
+        if (!plan) return null;
+
+        let nonce = '';
+        for (let i = 0; i < 6; i++) {
+            nonce += CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)];
+        }
+        const cleanTarget = (targetUsername || '').trim();
+        const scope = cleanTarget ? cleanTarget.toLowerCase() : '*';
+        const sig = computeCodeSignature(plan.prefix, nonce, scope);
+        const code = `${plan.prefix}-${nonce}-${sig}`;
+
+        const codes = readJSON(CODES_KEY, []);
+        const record = {
+            code,
+            plan: planKey,
+            targetUsername: cleanTarget || null,
+            createdAt: new Date().toISOString(),
+            createdBy: 'smith',
+            used: false,
+            usedBy: null,
+            usedAt: null
+        };
+        codes.unshift(record);
+        writeJSON(CODES_KEY, codes);
+        broadcast('codes', { code });
+        return record;
+    }
+
+    function deletePremiumCode(code) {
+        const codes = readJSON(CODES_KEY, []);
+        const filtered = codes.filter(c => c.code !== code);
+        writeJSON(CODES_KEY, filtered);
+        broadcast('codes', { code, deleted: true });
+    }
+
+    function redeemPremiumCode(rawCode, username) {
+        const normalized = String(rawCode || '').trim().toUpperCase();
+        const match = normalized.match(/^(NXM|NXY|NXL)-([A-Z0-9]{6})-([A-Z0-9]{4})$/);
+        if (!match) {
+            return { ok: false, error: 'Invalid code format. Expected e.g. NXY-XXXXXX-XXXX.' };
+        }
+
+        const [, prefix, nonce, sig] = match;
+        const planEntry = Object.entries(PLAN_PRICES).find(([, cfg]) => cfg.prefix === prefix);
+        if (!planEntry) {
+            return { ok: false, error: 'Unrecognized plan code.' };
+        }
+        const [planKey, planCfg] = planEntry;
+
+        const usedLocally = readJSON(USED_CODES_KEY, []);
+        if (usedLocally.includes(normalized)) {
+            return { ok: false, error: 'This secret code has already been redeemed.' };
+        }
+
+        const codes = readJSON(CODES_KEY, []);
+        const storedRecord = codes.find(c => c.code === normalized);
+
+        if (storedRecord) {
+            if (storedRecord.used) {
+                return { ok: false, error: `This code was already used by ${storedRecord.usedBy || 'another user'}.` };
+            }
+            if (storedRecord.targetUsername && storedRecord.targetUsername.toLowerCase() !== username.toLowerCase()) {
+                return { ok: false, error: `This code is reserved for user "${storedRecord.targetUsername}".` };
+            }
+            storedRecord.used = true;
+            storedRecord.usedBy = username;
+            storedRecord.usedAt = new Date().toISOString();
+            writeJSON(CODES_KEY, codes);
+        } else {
+            // Allow verifying codes generated on another browser/device by smith
+            const matchesUser = computeCodeSignature(prefix, nonce, username.toLowerCase()) === sig;
+            const matchesAny = computeCodeSignature(prefix, nonce, '*') === sig;
+            if (!matchesUser && !matchesAny) {
+                return { ok: false, error: `Invalid secret code. Please contact ${WHATSAPP_NUMBER} on WhatsApp after payment.` };
+            }
+        }
+
+        usedLocally.push(normalized);
+        writeJSON(USED_CODES_KEY, usedLocally);
+
+        const users = readJSON(USERS_KEY, {});
+        const currentUser = readJSON(CURRENT_USER_KEY, null);
+        const now = new Date().toISOString();
+
+        if (users[username]) {
+            users[username].isPremium = true;
+            users[username].premiumPlan = planKey;
+            users[username].activatedCode = normalized;
+            users[username].premiumActivatedAt = now;
+            writeJSON(USERS_KEY, users);
+        }
+        if (currentUser && currentUser.username === username) {
+            const updated = {
+                ...currentUser,
+                isPremium: true,
+                premiumPlan: planKey,
+                activatedCode: normalized,
+                premiumActivatedAt: now
+            };
+            writeJSON(CURRENT_USER_KEY, updated);
+        }
+
+        recordEvent('premium', username, `Unlocked ${planCfg.label} Premium via secret code`);
+        broadcast('codes', { code: normalized, redeemedBy: username });
+        return { ok: true, plan: planKey, planLabel: planCfg.label, code: normalized };
+    }
+
     window.NexusPresence = {
         ensureAdminAccount,
         pingSession,
@@ -388,12 +570,22 @@
         getActiveUserSessionsMap,
         getEvents: () => readJSON(EVENTS_KEY, []),
         getUsers: () => readJSON(USERS_KEY, {}),
+        getPremiumCodes: () => readJSON(CODES_KEY, []),
+        generatePremiumCode,
+        deletePremiumCode,
+        redeemPremiumCode,
+        formatPlanPrice,
+        PLAN_PRICES,
+        CURRENCY_META,
+        WHATSAPP_NUMBER,
+        WHATSAPP_WA_ID,
         subscribe: (callback) => {
             window.addEventListener('storage', (e) => {
                 if (
                     e.key === USERS_KEY ||
                     e.key === SESSIONS_KEY ||
                     e.key === EVENTS_KEY ||
+                    e.key === CODES_KEY ||
                     (e.key && e.key.startsWith('nexus_expenses_'))
                 ) {
                     callback();
