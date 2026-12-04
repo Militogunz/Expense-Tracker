@@ -1,0 +1,10 @@
+{
+  "name": "nexus-expense-tracker",
+  "version": "1.0.0",
+  "description": "Nexus Expense Tracker web application",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js --no-open"
+  }
+}
