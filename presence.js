@@ -275,11 +275,57 @@
         }
     }
 
+    function injectHeaderLogoutControl() {
+        const currentUser = readJSON(CURRENT_USER_KEY, null);
+        if (!currentUser || !currentUser.username) return;
+
+        const topHeader = document.querySelector('.top-header');
+        if (topHeader && !topHeader.querySelector('.header-logout-btn')) {
+            const logoutBtn = document.createElement('button');
+            logoutBtn.type = 'button';
+            logoutBtn.className = 'header-logout-btn js-logout-btn';
+            logoutBtn.title = `Log out of ${currentUser.username}`;
+            logoutBtn.innerHTML = '<i class="ri-logout-box-r-line"></i> <span>Log Out</span>';
+
+            const headerActions = topHeader.querySelector('.header-actions');
+            const userProfile = topHeader.querySelector('.user-profile');
+            if (headerActions) {
+                headerActions.appendChild(logoutBtn);
+            } else if (userProfile) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'header-account-controls';
+                userProfile.parentNode.insertBefore(wrapper, userProfile);
+                wrapper.appendChild(userProfile);
+                wrapper.appendChild(logoutBtn);
+            } else {
+                topHeader.appendChild(logoutBtn);
+            }
+        }
+
+        const premiumContainer = document.querySelector('.premium-container');
+        if (premiumContainer && !premiumContainer.querySelector('.header-logout-btn')) {
+            const bar = document.createElement('div');
+            bar.style.cssText = 'display:flex; justify-content:flex-end; margin-bottom:1rem;';
+            bar.innerHTML = '<button type="button" class="header-logout-btn js-logout-btn"><i class="ri-logout-box-r-line"></i> <span>Log Out</span></button>';
+            premiumContainer.insertBefore(bar, premiumContainer.firstChild);
+        }
+    }
+
+    function performGlobalLogout() {
+        const currentUser = readJSON(CURRENT_USER_KEY, null);
+        if (currentUser && currentUser.username) {
+            markLogout(currentUser.username);
+        }
+        localStorage.removeItem(CURRENT_USER_KEY);
+        window.location.href = 'index.html';
+    }
+
     // Initialize immediately
     ensureAdminAccount();
 
     document.addEventListener('DOMContentLoaded', () => {
         injectAdminNavLink();
+        injectHeaderLogoutControl();
         const currentUser = readJSON(CURRENT_USER_KEY, null);
         if (currentUser && currentUser.username) {
             pingSession();
@@ -306,14 +352,20 @@
         removeTabSession(true);
     });
 
-    // Capture logout clicks across all pages before page-level handlers clear storage
+    // Capture logout clicks across all pages (sidebar, header, onboarding, settings)
     window.addEventListener('click', (e) => {
-        const logoutEl = e.target.closest('#logout-btn');
-        if (logoutEl) {
+        const sidebarLogout = e.target.closest('#logout-btn');
+        if (sidebarLogout) {
             const currentUser = readJSON(CURRENT_USER_KEY, null);
             if (currentUser && currentUser.username) {
                 markLogout(currentUser.username);
             }
+            return;
+        }
+        const genericLogout = e.target.closest('.js-logout-btn');
+        if (genericLogout) {
+            e.preventDefault();
+            performGlobalLogout();
         }
     }, true);
 

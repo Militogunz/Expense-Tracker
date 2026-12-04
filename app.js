@@ -249,6 +249,8 @@ function checkAuth() {
         }
         updateUI();
     } else {
+        const onboardingOverlay = document.getElementById('onboarding-overlay');
+        if (onboardingOverlay) onboardingOverlay.style.display = 'none';
         authRoot.style.display = 'flex';
         appRoot.style.display = 'none';
     }
