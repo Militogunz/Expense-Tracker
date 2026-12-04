@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('settings-currency').value = currentUser.currency || 'USD';
     document.getElementById('settings-balance').value = currentUser.baseBalance || 0;
     document.getElementById('settings-daily-limit').value = currentUser.dailyLimit || '';
+    const sessionUsernameEl = document.getElementById('session-username');
+    if (sessionUsernameEl) sessionUsernameEl.textContent = currentUser.username;
     userAvatar.src = `https://ui-avatars.com/api/?name=${currentUser.username}&background=3b82f6&color=fff`;
 
     settingsForm.addEventListener('submit', (e) => {
@@ -76,11 +78,20 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('settings-password').value = '';
     });
 
-    logoutBtn.addEventListener('click', (e) => {
+    function performLogout(e) {
         e.preventDefault();
+        if (window.NexusPresence && currentUser) {
+            window.NexusPresence.markLogout(currentUser.username);
+        }
         localStorage.removeItem('nexus_current_user');
         window.location.href = 'index.html';
-    });
+    }
+
+    logoutBtn.addEventListener('click', performLogout);
+    const settingsLogoutBtn = document.getElementById('settings-logout-btn');
+    if (settingsLogoutBtn) {
+        settingsLogoutBtn.addEventListener('click', performLogout);
+    }
 
     // Export JSON
     const exportJsonBtn = document.getElementById('export-json-btn');

@@ -71,7 +71,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // Event Listeners for Auth
     if (authForm) {
         authForm.addEventListener('submit', handleAuth);
-        toggleAuthBtn.addEventListener('click', toggleAuthMode);
+        if (toggleAuthBtn) {
+            toggleAuthBtn.addEventListener('click', toggleAuthMode);
+        }
+        const tabSignin = document.getElementById('tab-signin');
+        const tabSignup = document.getElementById('tab-signup');
+        if (tabSignin) tabSignin.addEventListener('click', () => setAuthMode(true));
+        if (tabSignup) tabSignup.addEventListener('click', () => setAuthMode(false));
+
+        const togglePwdBtn = document.getElementById('toggle-password-visibility');
+        if (togglePwdBtn && passwordInput) {
+            togglePwdBtn.addEventListener('click', () => {
+                const isHidden = passwordInput.type === 'password';
+                passwordInput.type = isHidden ? 'text' : 'password';
+                togglePwdBtn.innerHTML = isHidden
+                    ? '<i class="ri-eye-off-line"></i>'
+                    : '<i class="ri-eye-line"></i>';
+            });
+        }
+
+        [usernameInput, passwordInput].forEach(input => {
+            if (input) input.addEventListener('input', clearAuthError);
+        });
     }
     
     if (logoutBtn) {
@@ -233,23 +254,57 @@ function checkAuth() {
     }
 }
 
-function toggleAuthMode() {
-    isLoginMode = !isLoginMode;
+function showAuthError(message) {
+    const errBox = document.getElementById('auth-error');
+    const errText = document.getElementById('auth-error-text');
+    if (errBox && errText) {
+        errText.textContent = message;
+        errBox.classList.add('show');
+    } else {
+        alert(message);
+    }
+}
+
+function clearAuthError() {
+    const errBox = document.getElementById('auth-error');
+    if (errBox) {
+        errBox.classList.remove('show');
+    }
+}
+
+function setAuthMode(loginMode) {
+    isLoginMode = loginMode;
+    clearAuthError();
+
+    const tabSignin = document.getElementById('tab-signin');
+    const tabSignup = document.getElementById('tab-signup');
+    if (tabSignin) tabSignin.classList.toggle('active', isLoginMode);
+    if (tabSignup) tabSignup.classList.toggle('active', !isLoginMode);
+
+    if (passwordInput) {
+        passwordInput.setAttribute('autocomplete', isLoginMode ? 'current-password' : 'new-password');
+    }
+
     if (isLoginMode) {
         authTitle.textContent = 'Welcome Back';
         authSubtitle.textContent = 'Sign in to manage your finances.';
         authSubmitBtn.textContent = 'Sign In';
-        toggleAuthBtn.textContent = "Don't have an account? Sign Up";
+        if (toggleAuthBtn) toggleAuthBtn.textContent = "Don't have an account? Sign Up";
     } else {
         authTitle.textContent = 'Create Account';
         authSubtitle.textContent = 'Join Nexus to start tracking.';
         authSubmitBtn.textContent = 'Sign Up';
-        toggleAuthBtn.textContent = "Already have an account? Sign In";
+        if (toggleAuthBtn) toggleAuthBtn.textContent = "Already have an account? Sign In";
     }
+}
+
+function toggleAuthMode() {
+    setAuthMode(!isLoginMode);
 }
 
 function handleAuth(e) {
     e.preventDefault();
+    clearAuthError();
     if (window.NexusPresence) {
         window.NexusPresence.ensureAdminAccount();
     }
@@ -257,7 +312,10 @@ function handleAuth(e) {
 
     const username = usernameInput.value.trim();
     const password = passwordInput.value;
-    if (!username || !password) return;
+    if (!username || !password) {
+        showAuthError('Please enter both your username and password.');
+        return;
+    }
 
     if (isLoginMode) {
         const user = users[username];
@@ -278,15 +336,15 @@ function handleAuth(e) {
             }
             checkAuth();
         } else {
-            alert('Invalid username or password.');
+            showAuthError('Invalid username or password.');
         }
     } else {
         if (username.toLowerCase() === 'smith') {
-            alert('This username is reserved. Please choose another username.');
+            showAuthError('This username is reserved. Please choose another username.');
             return;
         }
         if (users[username]) {
-            alert('Username already exists. Please log in.');
+            showAuthError('Username already exists. Please sign in instead.');
         } else {
             const now = new Date().toISOString();
             const newUser = {
