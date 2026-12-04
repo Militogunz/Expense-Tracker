@@ -74,6 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('nexus_current_user', JSON.stringify(currentUser));
         
         alert('Settings saved successfully!');
+        const sessionUsernameEl = document.getElementById('session-username');
+        if (sessionUsernameEl) sessionUsernameEl.textContent = currentUser.username;
+        if (window.NexusPresence) window.NexusPresence.pingSession();
         userAvatar.src = `https://ui-avatars.com/api/?name=${currentUser.username}&background=3b82f6&color=fff`;
         document.getElementById('settings-password').value = '';
     });

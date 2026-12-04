@@ -156,6 +156,8 @@
             writeJSON(USERS_KEY, users);
         }
 
+        injectAdminNavLink();
+        injectHeaderLogoutControl();
         broadcast('heartbeat', { username: currentUser.username });
     }
 
@@ -308,6 +310,14 @@
             bar.style.cssText = 'display:flex; justify-content:flex-end; margin-bottom:1rem;';
             bar.innerHTML = '<button type="button" class="header-logout-btn js-logout-btn"><i class="ri-logout-box-r-line"></i> <span>Log Out</span></button>';
             premiumContainer.insertBefore(bar, premiumContainer.firstChild);
+        }
+
+        const guideContainer = document.querySelector('.guide-container');
+        if (guideContainer && !guideContainer.querySelector('.header-logout-btn')) {
+            const bar = document.createElement('div');
+            bar.style.cssText = 'display:flex; justify-content:flex-end; margin-bottom:1rem;';
+            bar.innerHTML = '<button type="button" class="header-logout-btn js-logout-btn"><i class="ri-logout-box-r-line"></i> <span>Log Out</span></button>';
+            guideContainer.insertBefore(bar, guideContainer.firstChild);
         }
     }
 
