@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const exportJsonBtn = document.getElementById('export-json-btn');
     if (exportJsonBtn) {
         exportJsonBtn.addEventListener('click', () => {
-            if (!currentUser.isPremium) {
+            if (!currentUser.isPremium && !currentUser.isAdmin) {
                 alert('Export JSON is a Premium Feature.');
                 return;
             }
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const exportPdfBtn = document.getElementById('export-pdf-btn');
     if (exportPdfBtn) {
         exportPdfBtn.addEventListener('click', () => {
-            if (!currentUser.isPremium) {
+            if (!currentUser.isPremium && !currentUser.isAdmin) {
                 alert('Export PDF is a Premium Feature.');
                 return;
             }

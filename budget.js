@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Premium Check
-    if (!currentUser.isPremium) {
+    // Premium Check (admin "smith" always has unlimited access)
+    if (!currentUser.isPremium && !currentUser.isAdmin) {
         document.getElementById('locked-overlay').style.display = 'flex';
         return;
     }
